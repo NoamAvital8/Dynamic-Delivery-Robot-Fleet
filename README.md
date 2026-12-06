@@ -1,8 +1,16 @@
 # Dynamic Delivery Robot Fleet
 
-Course project for **AI and Autonomous Systems**.
+Course project for AI and Autonomous Systems at the Technion.
 
-We study online planning and assignment for a heterogeneous fleet of autonomous delivery robots operating on a city graph under stochastic demand and travel times.
+The goal is to assign incoming delivery requests to a fleet of robots in real time. Robots have different capacities, speeds and battery limits, and requests have different priorities and deadlines. Future requests and travel times are uncertain.
+
+## Approach
+
+We extend a capacity-reservation method to heterogeneous robot fleets. The planner combines HDBSCAN demand regions, Bayesian arrival-rate estimation, a feed-forward neural network for capacity reservation and greedy route insertion. Candidate pruning reduces the number of robots that need to be evaluated for each request.
+
+The repository includes a city-graph simulator, baseline policies, training scripts, tests and a resumable multi-city benchmark pipeline. The objective measures priority-weighted delivery loss, with a larger penalty for late deliveries. The small-instance offline oracle provides a reference for comparison, not an online policy.
+
+The sections below describe the algorithm, experimental setup and commands for reproducing the simulations.
 
 ## Core setting
 
